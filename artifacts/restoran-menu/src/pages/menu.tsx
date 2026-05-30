@@ -218,10 +218,10 @@ function MenuContent({ tableId }: { tableId: string }) {
               <div className="fixed inset-0 z-40" onClick={() => setLangMenuOpen(false)} />
               <div className="fixed top-14 right-4 z-50 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden w-40 py-1">
                 {([
-                  { code: "tr", flag: "🇹🇷", label: "TR" },
-                  { code: "en", flag: "🇬🇧", label: "EN" },
-                  { code: "or", flag: "🇪🇹", label: "OR" },
-                  { code: "am", flag: "🇪🇹", label: "AM" },
+                  { code: "tr", flag: "🇹🇷", label: "Türkçe" },
+                  { code: "en", flag: "🇬🇧", label: "English" },
+                  { code: "or", flag: "🇪🇹", label: "Afaan Oromoo" },
+                  { code: "am", flag: "🇪🇹", label: "አማርኛ" },
                 ] as { code: Lang; flag: string; label: string }[]).map(({ code, flag, label }) => (
                   <button
                     key={code}

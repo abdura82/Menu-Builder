@@ -332,7 +332,7 @@ function MenuContent({ tableId }: { tableId: string }) {
               transition={{ type: "spring", stiffness: 400, damping: 25 }}
               onClick={() => callWaiter.mutate()}
               disabled={callWaiter.isPending}
-              className="pointer-events-auto flex items-center gap-2 bg-secondary text-foreground px-4 py-3 rounded-2xl font-bold shadow-lg border border-border/50 active:scale-95 transition-transform disabled:opacity-60"
+              className="pointer-events-auto flex items-center gap-2 bg-[#C1440E] text-white px-4 py-3 rounded-2xl font-bold shadow-lg shadow-[#C1440E]/40 active:scale-95 transition-transform disabled:opacity-60"
             >
               <motion.div
                 animate={callWaiter.isPending ? { rotate: [0, -15, 15, -15, 15, 0] } : {}}

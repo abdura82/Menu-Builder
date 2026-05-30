@@ -472,29 +472,53 @@ function MenuContent({ tableId }: { tableId: string }) {
             const eager = index < 4;
             const inCart = (cart[item.id] || 0) > 0;
             return (
-              <button key={item.id} onClick={() => setSelectedItem(item)}
-                className="group flex flex-col bg-card rounded-[1.25rem] overflow-hidden shadow-sm border border-border/40 hover:shadow-md active:scale-[0.97] transition-[shadow,transform] text-left relative">
+              <div key={item.id} className="group flex flex-col bg-card rounded-[1.25rem] overflow-hidden shadow-sm border border-border/40 hover:shadow-md transition-shadow relative">
                 {inCart && (
                   <span className="absolute top-2 left-2 z-10 bg-[#C1440E] text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">
                     {cart[item.id]}
                   </span>
                 )}
-                <div className="relative aspect-square overflow-hidden bg-muted w-full">
-                  <img src={item.image} alt={gl(item.name)}
-                    className="w-full h-full object-cover"
-                    style={{ filter: "brightness(1.08) saturate(1.12)" }}
-                    loading={eager ? "eager" : "lazy"}
-                    fetchPriority={eager ? "high" : "auto"}
-                    decoding="async" width={200} height={200} />
-                </div>
-                <div className="p-3 flex flex-col">
-                  <h3 className="font-serif font-bold text-foreground leading-tight text-sm mb-1">{gl(item.name)}</h3>
-                  <p className="text-[11px] text-muted-foreground leading-snug line-clamp-2 h-[2.4rem] overflow-hidden mb-2">
-                    {gl(item.description)}
-                  </p>
+                <button onClick={() => setSelectedItem(item)} className="flex flex-col flex-1 text-left active:scale-[0.97] transition-transform">
+                  <div className="relative aspect-square overflow-hidden bg-muted w-full">
+                    <img src={item.image} alt={gl(item.name)}
+                      className="w-full h-full object-cover"
+                      style={{ filter: "brightness(1.08) saturate(1.12)" }}
+                      loading={eager ? "eager" : "lazy"}
+                      fetchPriority={eager ? "high" : "auto"}
+                      decoding="async" width={200} height={200} />
+                  </div>
+                  <div className="px-3 pt-3 pb-2 flex flex-col">
+                    <h3 className="font-serif font-bold text-foreground leading-tight text-sm mb-1">{gl(item.name)}</h3>
+                    <p className="text-[11px] text-muted-foreground leading-snug line-clamp-2 h-[2.4rem] overflow-hidden mb-2">
+                      {gl(item.description)}
+                    </p>
+                  </div>
+                </button>
+                <div className="px-3 pb-3 flex items-center justify-between">
                   <span className="font-semibold text-primary">{item.price} ETB</span>
+                  {inCart ? (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); removeFromCart(item.id); }}
+                        className="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center transition-colors">
+                        <Minus className="w-3 h-3 text-stone-600" />
+                      </button>
+                      <span className="w-5 text-center font-bold text-sm text-[#1B2A4A]">{cart[item.id]}</span>
+                      <button
+                        onClick={(e) => { e.stopPropagation(); addToCart(item.id); }}
+                        className="w-7 h-7 rounded-full bg-[#C1440E] hover:bg-[#a83a0c] flex items-center justify-center transition-colors">
+                        <Plus className="w-3 h-3 text-white" />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      onClick={(e) => { e.stopPropagation(); addToCart(item.id); }}
+                      className="w-8 h-8 rounded-full bg-[#C1440E] hover:bg-[#a83a0c] active:scale-90 flex items-center justify-center transition-all shadow-md shadow-[#C1440E]/30">
+                      <Plus className="w-4 h-4 text-white" />
+                    </button>
+                  )}
                 </div>
-              </button>
+              </div>
             );
           })}
         </div>

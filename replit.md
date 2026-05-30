@@ -1,44 +1,59 @@
-# [Project name]
+# AL-RISALA Restoran Menüsü
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Restoran için QR kod bazlı dijital menü ve yönetim sistemi. Müşteriler masa QR koduyla menüye erişir; garsonlar ve yöneticiler ayrı paneller üzerinden siparişleri, çağrıları ve menüyü yönetir.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `pnpm --filter @workspace/api-server run dev` — API sunucusunu çalıştır (port 5000)
+- `pnpm --filter @workspace/restoran-menu run dev` — Frontend'i çalıştır
+- `pnpm run typecheck` — Tüm paketlerde typecheck
+- `pnpm run build` — Typecheck + build
+- `pnpm --filter @workspace/api-spec run codegen` — OpenAPI'dan hook ve Zod şemaları üret
+- `pnpm --filter @workspace/db run push` — DB şema değişikliklerini uygula (sadece dev)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
+- Frontend: React + Vite + TailwindCSS + Framer Motion
+- API: Express 5 + Multer (resim yükleme)
+- DB: PostgreSQL + Drizzle ORM (ileride)
+- Şu an: in-memory store (`artifacts/api-server/src/lib/store.ts`)
 - Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
+- Routing: Wouter
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/restoran-menu/` — React frontend (menü, garson, admin sayfaları)
+- `artifacts/api-server/src/routes/index.ts` — Tüm API endpoint'leri
+- `artifacts/api-server/src/lib/store.ts` — In-memory veri modeli ve başlangıç verisi
+- `artifacts/restoran-menu/public/images/` — Yemek görselleri
+- `lib/api-spec/openapi.yaml` — OpenAPI spec (codegen için)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Şu an veri in-memory store'da tutulur; sunucu yeniden başlayınca sıfırlanır. DB entegrasyonu sonraki adım.
+- Auth: basit PIN tabanlı (admin: API'dan login, garson: hardcoded 1234). Gerçek auth ileride.
+- Resim yükleme: multer ile disk'e kaydedilir (`artifacts/restoran-menu/public/images/`).
+- Müşteri erişimi yalnızca QR kod parametresiyle (`?qr=true`), sessionStorage'a kaydedilir.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- `/` — Personel giriş sayfası (Garson Paneli / Yönetici Paneli)
+- `/masa/:tableId?qr=true` — Müşteri menüsü (4 dil: TR, EN, Oromoca, Amharca)
+- `/garson` — Garson paneli: garson çağrıları + aktif siparişler, ses bildirimi
+- `/admin` — Admin paneli: Dashboard, Menü yönetimi, Kategoriler, Masa yönetimi, QR kod üretme
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+_Kullanıcı tercihleri eklendikçe buraya eklenecek._
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `multer` paketi `@workspace/api-server` bağımlılıklarında olmalı (catalog'da yok, direkt versiyon).
+- API sunucusu ve frontend ayrı workflow'larda çalışır; ikisi de açık olmalı.
+- Resim yükleme endpoint'i `artifacts/restoran-menu/public/images/` klasörüne yazar; frontend ve API aynı makine üzerinde olduğu için çalışır.
+- Admin PIN: API `/api/auth/login` üzerinden alınır. Garson PIN: hardcoded `1234`.
 
 ## Pointers
 

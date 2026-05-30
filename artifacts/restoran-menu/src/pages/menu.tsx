@@ -210,18 +210,18 @@ function MenuContent({ tableId }: { tableId: string }) {
             className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full text-xs font-bold text-white transition-colors backdrop-blur-sm"
           >
             <span>{lang === "tr" ? "🇹🇷" : lang === "en" ? "🇬🇧" : "🇪🇹"}</span>
-            <span>{lang === "tr" ? "Türkçe" : lang === "en" ? "English" : lang === "or" ? "Afaan Oromoo" : "አማርኛ"}</span>
+            <span>{lang === "tr" ? "TR" : lang === "en" ? "EN" : lang === "or" ? "OR" : "AM"}</span>
             <span className="text-white/60 text-[10px]">▾</span>
           </button>
           {langMenuOpen && (
             <>
               <div className="fixed inset-0 z-40" onClick={() => setLangMenuOpen(false)} />
-              <div className="fixed top-14 right-4 z-50 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden w-48 py-1">
+              <div className="fixed top-14 right-4 z-50 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden w-40 py-1">
                 {([
-                  { code: "tr", flag: "🇹🇷", label: "Türkçe" },
-                  { code: "en", flag: "🇬🇧", label: "English" },
-                  { code: "or", flag: "🇪🇹", label: "Afaan Oromoo" },
-                  { code: "am", flag: "🇪🇹", label: "አማርኛ" },
+                  { code: "tr", flag: "🇹🇷", label: "TR" },
+                  { code: "en", flag: "🇬🇧", label: "EN" },
+                  { code: "or", flag: "🇪🇹", label: "OR" },
+                  { code: "am", flag: "🇪🇹", label: "AM" },
                 ] as { code: Lang; flag: string; label: string }[]).map(({ code, flag, label }) => (
                   <button
                     key={code}
